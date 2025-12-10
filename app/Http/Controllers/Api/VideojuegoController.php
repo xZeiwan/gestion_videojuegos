@@ -3,13 +3,27 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Videojuego;
 use Illuminate\Http\Request;
 
 class VideojuegoController extends Controller
 {
-    public function index()
+    //SUBIR NOTA Añadir búsqueda y filtrado
+    public function index(Request $request)
     {
-        return response()->json(Videojuego::all(), 200);
+        $query = Videojuego::query();
+
+        //Filtro por plataforma
+        if ($request->has('plataforma')) {
+            $query->where('plataforma', 'like', '%' . $request->plataforma . '%');
+        }
+
+        //Filtro por título
+        if ($request->has('titulo')) {
+            $query->where('titulo', 'like', '%' . $request->titulo . '%');
+        }
+
+        return response()->json($query->paginate(10), 200);
     }
 
     //POST /api/videojuegos
