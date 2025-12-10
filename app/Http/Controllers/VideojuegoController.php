@@ -38,6 +38,7 @@ class VideojuegoController extends Controller
             ->with('success', 'Videojuego creado correctamente.');
     }
 
+    //Método edit para mostrar el formulario de edición
     public function edit(Videojuego $videojuego)
     {
         return view('videojuegos.edit', compact('videojuego'));
@@ -62,6 +63,7 @@ class VideojuegoController extends Controller
             ->with('success', 'Videojuego actualizado correctamente.');
     }
 
+    //Método destroy para eliminar un videojuego
     public function destroy(Videojuego $videojuego)
     {
         $videojuego->delete();

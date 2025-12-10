@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('videojuegos', function (Blueprint $table) {
             $table->id();
-            //5 campos adicionales
+            //Campos
             $table->string('titulo');                   //Texto
             $table->string('plataforma');
             $table->string('desarrollador');

@@ -13,7 +13,7 @@ class VideojuegoSeeder extends Seeder
     public function run(): void
     {
         //SUBIR NOTA Seeders con datos de prueba
-        // Crear 10 juegos de prueba
+        //Crear 25 juegos de prueba
         for ($i = 1; $i <= 25; $i++) {
             \App\Models\Videojuego::create([
                 'titulo' => 'Juego de Prueba ' . $i,
